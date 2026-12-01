@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown Table Editor</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:25px}
+main{max-width:750px;margin:auto;background:white;padding:25px;border-radius:12px}
+textarea{width:100%;height:180px;padding:12px;box-sizing:border-box}
+button{padding:12px;background:#2563eb;color:white;border:0;cursor:pointer;margin:10px 0}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:10px;text-align:left}
+#preview{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Markdown Table Editor</h1>
+<textarea id="source">Name | Age | City
+Alex | 24 | London
+Sara | 28 | Paris
+John | 22 | Tokyo</textarea>
+<button id="render">Generate Table</button>
+<button id="copy">Copy Markdown</button>
+<h2>Table Preview</h2>
+<div id="preview"></div>
+<p id="message"></p>
+</main>
+<script>
+const source=document.getElementById("source");
+const preview=document.getElementById("preview");
+const message=document.getElementById("message");
+
+function render(){
+const rows=source.value.trim().split(/\r?\n/)
+.filter(Boolean).map(line=>line.split("|").map(x=>x.trim()));
+preview.innerHTML="";
+if(rows.length<2){
+message.textContent="Add a header and at least one data row.";
+return;
+}
+const width=rows[0].length;
+if(rows.some(row=>row.length!==width)){
+message.textContent="All rows must have equal columns.";
+return;
+}
+const table=document.createElement("table");
+rows.forEach((row,index)=>{
+const tr=document.createElement("tr");
+row.forEach(value=>{
+const cell=document.createElement(index===0?"th":"td");
+cell.textContent=value;
+tr.append(cell);
+});
+table.append(tr);
+});
+preview.append(table);
+message.textContent="Table generated successfully.";
+}
+document.getElementById("render").onclick=render;
+document.getElementById("copy").onclick=async()=>{
+try{
+await navigator.clipboard.writeText(source.value);
+message.textContent="Markdown copied.";
+}catch(e){
+message.textContent="Clipboard unavailable.";
+}
+};
+render();
+</script>
+</main>
+</body>
+</html>
