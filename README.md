@@ -10,3 +10,5 @@ A simple tool for creating Markdown tables.
 
 ## Purpose
 To make Markdown table creation easier.
+## Usage
+Add information into rows and columns to create a structured Markdown table.
