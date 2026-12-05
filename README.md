@@ -12,3 +12,5 @@ A simple tool for creating Markdown tables.
 To make Markdown table creation easier.
 ## Usage
 Add information into rows and columns to create a structured Markdown table.
+## Project Goals
+Make Markdown table creation and editing easier.
