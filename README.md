@@ -14,3 +14,6 @@ To make Markdown table creation easier.
 Add information into rows and columns to create a structured Markdown table.
 ## Project Goals
 Make Markdown table creation and editing easier.
+## Key Benefits
+- Structured table creation
+- Easier Markdown editing
