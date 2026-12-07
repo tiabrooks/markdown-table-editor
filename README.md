@@ -17,3 +17,5 @@ Make Markdown table creation and editing easier.
 ## Key Benefits
 - Structured table creation
 - Easier Markdown editing
+## Future Improvements
+- Add table column alignment options.
