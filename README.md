@@ -19,3 +19,5 @@ Make Markdown table creation and editing easier.
 - Easier Markdown editing
 ## Future Improvements
 - Add table column alignment options.
+## Usage Tips
+Keep table headings short and descriptive.
