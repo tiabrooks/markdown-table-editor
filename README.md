@@ -21,3 +21,5 @@ Make Markdown table creation and editing easier.
 - Add table column alignment options.
 ## Usage Tips
 Keep table headings short and descriptive.
+## Maintenance Notes
+Review Markdown table syntax and formatting.
